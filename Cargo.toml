@@ -4,4 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+anyhow = "1"
 rmcp = { version = "0.8.0", features = ["server"] }
+serde = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
