@@ -1,22 +1,18 @@
-use rmcp::Service;
+use anyhow::Result;
+use std::process::ExitCode;
 
-fn main() {
-    println!("Hello, world!");
+#[tokio::main]
+async fn main() -> ExitCode {
+    match main_inner().await {
+        Ok(_) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("{e:?}");
+            ExitCode::FAILURE
+        }
+    }
 }
 
-// import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-// import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-// import { z } from "zod";
-//
-// const NWS_API_BASE = "https://api.weather.gov";
-// const USER_AGENT = "weather-app/1.0";
-//
-// // Create server instance
-// const server = new McpServer({
-//   name: "weather",
-//   version: "1.0.0",
-//   capabilities: {
-//     resources: {},
-//     tools: {},
-//   },
-// });
+async fn main_inner() -> Result<()> {
+    // TODO: We'll build our weather server here
+    anyhow::bail!("Not implemented!")
+}
